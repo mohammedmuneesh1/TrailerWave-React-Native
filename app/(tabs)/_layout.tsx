@@ -9,27 +9,30 @@ const _Layout = () => {
    <Tabs
    screenOptions={{
     tabBarShowLabel:false,
+    
+    
 
-     tabBarStyle: {
-    //   paddingVertical: 20, // top & bottom padding
-    //   paddingHorizontal: 20, // left & right padding
-       height: "auto",           // increase total height if needed
-        backgroundColor: '#0f0d23', // optional
-        borderRadius:50,
-        justifyContent: 'center', // optional
-        overflow:'hidden',
-        marginHorizontal:20,
-        marginBottom:25,
-        borderWidth:1,
-        borderColor: '#0f0d23',
-    //   borderTopWidth:0,
-    },
-
+tabBarStyle: {
+  position: 'absolute',
+  left: '50%', // ✅ Position from the left edge to center
+  bottom: 25,
+  height: "auto",
+  backgroundColor: '#0f0d23',
+  borderRadius: 50,
+  maxWidth: 600,
+  width: '90%',
+  justifyContent: 'center',
+  overflow: 'hidden',
+  borderWidth: 1,
+  borderColor: '#0f0d23',
+//   marginHorizontal:20,
+  transform: [{ translateX: '-50%' }], // ✅ Shift back by half its width to center
+},
     tabBarItemStyle:{
         width:'100%',
         height:"100%",
-        // justifyContent:'center',
-        // alignItems:'center'
+        justifyContent:'center',
+        alignItems:'center'
 
     },
 

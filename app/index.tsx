@@ -7,7 +7,7 @@ export default function Index() {
     className="flex-1 items-center justify-center "
     >
       <Text className="text-5xl font-bold text-dark-200  text-center ">welcome to my screen</Text>
-      <Link href="/(tabs)/saved">WELCOME TO THE TABS </Link>
+      <Link href="/(tabs)">WELCOME TO THE TABS </Link>
       
     </View>
   );
