@@ -11,6 +11,7 @@ const _Layout = () => {
     tabBarShowLabel:false,
     
     
+    
 
 tabBarStyle: {
   position: 'absolute',

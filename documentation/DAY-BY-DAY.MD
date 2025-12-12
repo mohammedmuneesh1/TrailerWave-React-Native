@@ -198,3 +198,138 @@ onChangeText → for text changes
 
 
     //--------------------------------------- 02-12-2025 END -------------------------------------------------
+{/* */}
+{/* */}
+{/* */}
+{/* */}
+{/* */}
+{/* */}
+{/* */}
+{/* */}
+    //--------------------------------------- 05-12-2025 START -------------------------------------------------
+  
+
+  1) const useFetch =<T> (fetchFunction:()=>Promise<T>)=>{
+  
+  You used <T> which means:
+“Dear TypeScript, I have no clue what the return type will be, so keep it flexible but enforce correctness.”
+
+T is a generic type parameter.
+It could be anything: an object, a string, an array, a complex API response, whatever.
+You don’t know the type now, but the caller will decide it later.
+
+
+// const useFetch =<T> (fetchFunction:()=>Promise<T>)=>{
+
+=>useFetch is generic.
+=>The caller will pass a fetchFunction that returns Promise<T>.
+=>T represents the shape of the data returned from the API.
+=>Whatever T is, useFetch can keep the type safe.
+
+
+
+2)  
+  <FlatList
+    data={movies}
+    renderItem={({item})=>(
+      <MovieCard
+      data={item}
+      />
+    )}
+
+    keyExtractor={(item)=>item.id.toString()}
+    numColumns={3}
+    columnWrapperStyle={{
+      justifyContent:'flex-start',
+      gap:20,  //⚠️⚠️⚠️⚠️ works basically on horizontally ⚠️⚠️⚠️⚠️
+      // paddingRight:5,
+      // marginBottom:10, //⚠️⚠️⚠️⚠️ to give gap use marginBottom ⚠️⚠️⚠️⚠️
+    }}
+    className='mt-2 pb-32'
+    scrollEnabled={false} //⚠️⚠️⚠️⚠️ “Do NOT scroll, stay frozen, let your parent container handle scrolling.” ⚠️⚠️⚠️⚠️
+//: ⚠️⚠️⚠️⚠️ The FlatList can't scroll, User cannot swipe it, It behaves like a static grid , The parent ScrollView (or screen) does the scrolling instead ⚠️⚠️⚠️⚠️
+    />
+
+
+
+
+  3)     columnWrapperStyle={{
+      justifyContent:'flex-start',
+      gap:5,  //works basically on horizontally 
+      // paddingRight:5,
+      marginBottom:10, //to give gap use marginBottom
+    }} 
+
+
+    can i ask you one question that the 10 and 5 changes based on screen size?
+
+
+your 5px and 10px stay EXACTLY the same on every screen, no matter if the user is on a tiny 5-inch phone or an iPad the size of a dinner plate.
+
+You put gap: 5?
+It’s 5 damn pixels everywhere.
+
+You put marginBottom: 10?
+Still 10 damn pixels.
+Small phone? Looks tight.
+Big phone? Looks like you forgot to design properly.
+
+
+
+
+
+4)   uri: 
+
+       <Image
+          source={{
+            uri: data?.poster_path
+              ? `https://image.tmdb.org/t/p/w500${data.poster_path}`
+              : "https://via.placeholder.com/600x400/1a1a1a/ffffff.png",
+          }}
+          style={{
+            width: "100%",
+            height: 150,
+            borderRadius: 10,
+          }}
+          resizeMode="cover"
+        />
+
+        Remote images (URLs)
+        The uri: key tells React Native: “This is a remote image. Download it from the internet.”
+        If you don’t put uri, RN thinks you’re passing some random object and it refuses to load anything.
+
+{ uri: string }
+
+
+
+5)  appwite
+
+npx expo install react-native-appwrite react-native-url-polyfill
+
+
+
+
+
+6) npm install --save @react-native-masked-view/masked-view
+
+
+
+
+
+
+
+//--------------------------------------- 05-12-2025 END -------------------------------------------------
+
+//--------------------------------------- 12-12-2025 START -------------------------------------------------
+     throw error;
+     throw new Error ('Failed to fetch movie details');
+        
+<!-- 
+{
+  name: "Error",
+  message: "Failed to fetch movie details",
+  stack: "stack trace..."
+} -->
+
+
+//--------------------------------------- 12-12-2025 END -------------------------------------------------

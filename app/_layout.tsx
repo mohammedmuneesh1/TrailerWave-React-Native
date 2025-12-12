@@ -1,9 +1,12 @@
 import { Stack } from "expo-router";
+import { StatusBar } from "react-native";
 import './globals.css';
 export default function RootLayout() {
   return (
+    <>
+          <StatusBar hidden={true} />   {/*TO HIDE THE BATTERY PERCENTAGEN + TIME  */}
+          
     <Stack>
-
       {/*STACK.SCREEN IS TO HIDE THE DEFAULT TOP HEADER GIVEN ON APP START */}
       <Stack.Screen
       name="(tabs)"
@@ -24,6 +27,7 @@ export default function RootLayout() {
       />
       {/*STACK.SCREEN IS TO HIDE THE DEFAULT TOP HEADER GIVEN ON APP END */}
     </Stack>
+    </>
   )
   
 }
